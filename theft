@@ -1,0 +1,45 @@
+# ---------------------------------------------------------
+# 1️⃣ INSTALL YOLOv8
+# ---------------------------------------------------------
+!pip install ultralytics
+
+# ---------------------------------------------------------
+# 2️⃣ IMPORT LIBRARIES
+# ---------------------------------------------------------
+from ultralytics import YOLO
+import matplotlib.pyplot as plt
+import cv2
+
+# ---------------------------------------------------------
+# 3️⃣ LOAD PRETRAINED YOLOv8 MODEL
+# ---------------------------------------------------------
+model = YOLO("yolov8n.pt")   # nano model (fast + accurate)
+
+# ---------------------------------------------------------
+# 4️⃣ UPLOAD IMAGE
+# ---------------------------------------------------------
+from google.colab import files
+uploaded = files.upload()   # upload your room/desk image here
+
+image_path = list(uploaded.keys())[0]   # get the uploaded filename
+
+# ---------------------------------------------------------
+# 5️⃣ RUN YOLO DETECTION
+# ---------------------------------------------------------
+results = model(image_path)
+
+# ---------------------------------------------------------
+# 6️⃣ SHOW IMAGE WITH DETECTIONS
+# ---------------------------------------------------------
+results[0].show()   # shows image with bounding boxes
+
+# ---------------------------------------------------------
+# 7️⃣ PRINT LIST OF DETECTED OBJECTS
+# ---------------------------------------------------------
+print("\nDETECTED VALUABLE ITEMS:")
+for box in results[0].boxes:
+    cls = int(box.cls)
+    conf = float(box.conf)
+    name = model.names[cls]
+    if name in ['laptop', 'cell phone', 'tv', 'backpack', 'handbag', 'watch', 'bottle']:  # filter valuable items
+        print(f"- {name} (confidence: {conf:.2f})")
